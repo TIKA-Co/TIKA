@@ -1,6 +1,13 @@
 {
+	"type": "module",
+	"scripts": {
+		"dev": "node --watch server.js",
+		"start": "node server.js"
+	},
 	"dependencies": {
 		"express": "^5.2.1",
-		"cors": "^2.8.6"
+		"cors": "^2.8.6",
+		"@supabase/supabase-js": "^2.108.1",
+		"dotenv": "^17.4.2"
 	}
 }
