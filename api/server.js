@@ -26,6 +26,10 @@ app.get("/api/db-check", async (req, res) => {
 
 app.use("/api/notes", notesRouter);
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}

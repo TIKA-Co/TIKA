@@ -1,0 +1,9 @@
+{
+  "buildCommand": "cd Note-app && pnpm build",
+  "installCommand": "cd Note-app && pnpm install && cd ../api && pnpm install",
+  "outputDirectory": "Note-app/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

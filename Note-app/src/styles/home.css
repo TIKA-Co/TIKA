@@ -38,6 +38,17 @@
   color: var(--accent);
 }
 
+.home-link-button,
+.home-button-reset {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.home-button-reset {
+  color: #fff;
+}
+
 .home-button {
   display: inline-flex;
   align-items: center;
