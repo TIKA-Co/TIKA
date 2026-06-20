@@ -1,26 +1,20 @@
 import { supabase } from "../config/supabase.js";
 
-// Assumes a `notes` table in Supabase, e.g.:
-//   id uuid primary key default gen_random_uuid(),
-//   title text,
-//   body text,
-//   image_url text,
-//   created_at timestamptz default now()
-
-export async function getAllNotes() {
+export async function getAllNotes(userId) {
   const { data, error } = await supabase
     .from("notes")
     .select("*")
+    .eq("user_id", userId)
     .order("created_at", { ascending: false });
 
   if (error) throw error;
   return data;
 }
 
-export async function createNote({ title, body, image_url }) {
+export async function createNote(userId, { title, body, image_url }) {
   const { data, error } = await supabase
     .from("notes")
-    .insert([{ title, body, image_url }])
+    .insert([{ user_id: userId, title, body, image_url }])
     .select()
     .single();
 
